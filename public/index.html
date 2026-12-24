@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensajería Chida</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23d6006f'/><path d='M3 5l5-2 5 2v6l-5 2-5-2z' fill='white'/></svg>">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Mensajería Chida</h1>
+  <form id="sim" aria-label="Simulación">
+    <label class="interruptor"><input type="checkbox" id="sim-activa"> Mover envíos solos</label>
+    <label>cada <select id="sim-intervalo"><option value="2">2 s</option><option value="5">5 s</option><option value="15">15 s</option><option value="60">1 min</option></select></label>
+    <label>incidencias <select id="sim-prob"><option value="0">nunca</option><option value="0.03">pocas</option><option value="0.15">muchas</option></select></label>
+    <button type="button" id="ciclo">Mover una vez</button>
+  </form>
+  <button class="principal" id="nuevo">Nueva guía</button>
+</header>
+
+<main>
+  <div class="columna">
+    <section class="mapa" aria-label="Mapa de envíos activos">
+      <svg id="mapa" viewBox="-20 -10 1010 570"></svg>
+      <p id="resumen"></p>
+    </section>
+    <section class="lista">
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar guía, nombre, ciudad o referencia" aria-label="Buscar envíos">
+        <select id="estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+        <button id="prueba">Crear 5 de prueba</button>
+        <button id="borrar" class="peligro">Borrar todo</button>
+      </div>
+      <div class="tabla"><table>
+        <thead><tr><th>Guía</th><th>Ruta</th><th>Destinatario</th><th>Estado</th><th>Ubicación</th><th><span class="oculto">Acción</span></th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table></div>
+    </section>
+  </div>
+  <aside id="panel" aria-label="Detalle"></aside>
+</main>
+<div id="aviso" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
